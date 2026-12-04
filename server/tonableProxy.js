@@ -12,7 +12,8 @@
  * -----
  *   app.use('/api/tonable', createTonableProxy({ apiUrl, brandId, getToken }));
  *
- * Then point the TinyMCE plugin at it: `tonable_api_url: '/api/tonable'`.
+ * Then point the editor plugin at it: `apiUrl: '/api/tonable'` (TinyMCE:
+ * `tonable_api_url`). See src/editors/.
  *
  * Endpoints
  * ---------

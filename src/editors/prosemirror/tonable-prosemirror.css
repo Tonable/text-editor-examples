@@ -1,0 +1,69 @@
+/* The Tonable tooltip for ProseMirror, positioned inside the editor's parent. */
+
+.pm-tonable {
+  position: absolute;
+  z-index: 20;
+  max-width: min(520px, calc(100% - 16px));
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.pm-tonable[hidden] {
+  display: none;
+}
+
+.pm-tonable > div:first-child {
+  min-width: min(420px, 80vw);
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.pm-tonable-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pm-tonable button {
+  padding: 4px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pm-tonable button.pm-tonable-primary {
+  border-color: #1f5fd6;
+  background: #1f5fd6;
+  color: #fff;
+}
+
+.pm-tonable button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pm-tonable-menu-item {
+  font-weight: 600;
+}
+
+/* The example app's editor frame (not needed for the plugin). */
+.pm-example .ProseMirror-menubar-wrapper {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.pm-example .ProseMirror {
+  min-height: 240px;
+  padding: 8px 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  outline: none;
+}

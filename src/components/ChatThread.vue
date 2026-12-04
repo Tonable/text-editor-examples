@@ -35,7 +35,7 @@ watch(() => props.messages.length, async () => {
         <strong>{{ message.author === 'customer' ? customer.name : agent.name }}</strong>
         <span>{{ formatTime(message.sentAt) }}</span>
       </div>
-      <!-- Static example content and the agent's own TinyMCE output -->
+      <!-- Static example content and the agent's own editor output -->
       <div
         class="bubble"
         v-html="message.html"

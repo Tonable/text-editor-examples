@@ -1,0 +1,97 @@
+/*
+ * Result panels (scores and suggestions), shared by every editor.
+ *
+ * Rules start with `html .tonable-result` for extra specificity: editors
+ * reset styles inside their own UI (e.g. TinyMCE's `.tox :not(svg)`,
+ * CKEditor's `.ck.ck-reset_all *`), which would otherwise clear the bars'
+ * backgrounds, heights and padding.
+ */
+
+html .tonable-result {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1d2329;
+  white-space: normal;
+  text-align: left;
+}
+
+html .tonable-result .tonable-scores {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+html .tonable-result .tonable-bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: #e3e6ea;
+  overflow: hidden;
+}
+
+html .tonable-result .tonable-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+html .tonable-result .tonable-low { background: #d9534f; }
+html .tonable-result .tonable-mid { background: #f0ad4e; }
+html .tonable-result .tonable-high { background: #3c9d5d; }
+
+html .tonable-result .tonable-label {
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+html .tonable-result .tonable-label,
+html .tonable-result .tonable-text,
+html .tonable-result .tonable-error,
+html .tonable-result .tonable-pending {
+  white-space: normal;
+}
+
+html .tonable-result .tonable-text {
+  border: 1px solid #d6dade;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fafbfc;
+}
+
+/* Editors' resets also apply to every element inside (e.g. CKEditor sets
+   white-space: nowrap and a fixed font on `*`), so restore text styles on
+   the suggestion's own elements too. */
+html .tonable-result .tonable-text * {
+  white-space: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+html .tonable-result .tonable-text strong,
+html .tonable-result .tonable-text b { font-weight: 700; }
+html .tonable-result .tonable-text em,
+html .tonable-result .tonable-text i { font-style: italic; }
+
+html .tonable-result .tonable-text.tonable-plain { white-space: pre-wrap; }
+html .tonable-result .tonable-original { color: #5f6b77; }
+html .tonable-result .tonable-text p { margin: 0 0 8px; }
+html .tonable-result .tonable-text p:last-child { margin-bottom: 0; }
+html .tonable-result .tonable-text ul,
+html .tonable-result .tonable-text ol { margin: 0 0 8px; padding-left: 22px; }
+html .tonable-result .tonable-text li { list-style: revert; }
+html .tonable-result .tonable-error { color: #b52b27; margin: 0; }
+html .tonable-result .tonable-pending { color: #8a949e; margin: 0; }
+
+html .tonable-result .tonable-streaming::after {
+  content: '▍';
+  color: #1f5fd6;
+  animation: tonable-blink 1s steps(1) infinite;
+}
+
+@keyframes tonable-blink {
+  50% { opacity: 0; }
+}

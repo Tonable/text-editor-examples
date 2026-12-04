@@ -1,0 +1,19 @@
+/* The Tonable dialog body in Jodit. */
+
+.jodit-tonable-dialog {
+  width: min(520px, 80vw);
+  max-height: 60vh;
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+/* Text buttons in Jodit's toolbars, so "Check reply" and "Tone" read as labels. */
+.jodit-toolbar-button_tonableCheck .jodit-toolbar-button__text,
+.jodit-toolbar-button_tonableSelection .jodit-toolbar-button__text {
+  font-weight: 600;
+}
+
+.jodit-dialog:has(.jodit-tonable-dialog) .jodit-dialog__footer {
+  justify-content: flex-end;
+  gap: 8px;
+}

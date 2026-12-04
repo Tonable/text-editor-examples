@@ -6,19 +6,17 @@ import ReplyBox from '@/components/ReplyBox.vue';
 import { initialDraft, thread as exampleThread, toTonableMessages } from '@/thread.js';
 
 const thread = reactive(structuredClone(exampleThread));
-const draft = ref(initialDraft);
 const stream = ref(true);
 
 const getMessages = () => toTonableMessages(thread.messages);
 
-const send = () => {
+const send = (html) => {
   thread.messages.push({
     id: thread.messages.length + 1,
     author: 'agent',
     sentAt: new Date().toISOString(),
-    html: draft.value,
+    html,
   });
-  draft.value = '';
 };
 </script>
 
@@ -51,7 +49,7 @@ const send = () => {
     </main>
 
     <ReplyBox
-      v-model="draft"
+      :initial-draft="initialDraft"
       :get-messages="getMessages"
       :stream="stream"
       @send="send"

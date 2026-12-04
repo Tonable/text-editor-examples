@@ -1,0 +1,60 @@
+/* The Tonable tooltip, based on Quill's snow tooltip. */
+
+.ql-snow .ql-tooltip.ql-tonable {
+  z-index: 10;
+  max-width: min(520px, 95%);
+  padding: 10px 12px;
+  border-radius: 6px;
+  white-space: normal;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Quill's tooltip shows "Visit URL:" before its content. */
+.ql-snow .ql-tooltip.ql-tonable::before {
+  content: none;
+}
+
+.ql-snow .ql-tooltip.ql-tonable .ql-tonable-content {
+  min-width: min(420px, 80vw);
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.ql-snow .ql-tooltip.ql-tonable .ql-tonable-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ql-snow .ql-tooltip.ql-tonable button {
+  padding: 4px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #444;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ql-snow .ql-tooltip.ql-tonable button.ql-tonable-primary {
+  border-color: #06c;
+  background: #06c;
+  color: #fff;
+}
+
+.ql-snow .ql-tooltip.ql-tonable button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Quill's toolbar buttons are icon-sized; ours has text. */
+.ql-snow.ql-toolbar button.ql-tonable-check {
+  width: auto;
+  font-weight: 600;
+}
+
+.ql-snow.ql-toolbar button.ql-tonable-check:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

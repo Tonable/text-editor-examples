@@ -4,7 +4,8 @@ import Vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
   plugins: [Vue()],
-  // TinyMCE is bundled in, so the main chunk is large by design.
+  // Each editor is bundled into its own chunk, loaded when its tab opens.
+  // Some editors are large (TinyMCE, CKEditor 5), so the chunks are by design.
   build: { chunkSizeWarningLimit: 2000 },
   resolve: {
     alias: {

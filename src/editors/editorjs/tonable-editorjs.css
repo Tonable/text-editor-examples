@@ -1,0 +1,113 @@
+/* Tonable UI for Editor.js: the inline tool, its actions area, and the
+   "Check reply" dialog. */
+
+.ejs-tonable-tool {
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Editor.js sizes the nested popover that holds the actions area to 200px
+   wide and 270px high: widen it for the suggestion. */
+.ce-popover--nested:has(.ejs-tonable) {
+  --width: min(460px, 80vw);
+}
+
+.ce-popover--nested:has(.ejs-tonable) .ce-popover__container {
+  max-height: none;
+}
+
+.ejs-tonable {
+  padding: 10px 12px;
+}
+
+.ejs-tonable > div:first-child {
+  max-height: 45vh;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.ejs-tonable-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ejs-tonable button:not(.ejs-tonable-tool),
+.ejs-tonable-dialog button {
+  padding: 4px 10px;
+  border: 1px solid #e8e8eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #1d202b;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ejs-tonable button.ejs-tonable-primary,
+.ejs-tonable-dialog button.ejs-tonable-primary {
+  border-color: #388ae5;
+  background: #388ae5;
+  color: #fff;
+}
+
+.ejs-tonable button:disabled,
+.ejs-tonable-dialog button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ejs-tonable-dialog {
+  width: min(560px, 90vw);
+  padding: 18px 20px;
+  border: 1px solid #e8e8eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.ejs-tonable-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.ejs-tonable-dialog h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.ejs-tonable-dialog-body {
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+
+/* The example app's editor frame and button bar (not needed for the tool). */
+.ejs-example-bar {
+  padding: 6px 8px;
+  border: 1px solid #e1e5e9;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: #f8f9fa;
+}
+
+.ejs-example-bar button {
+  padding: 4px 10px;
+  border: 1px solid #ccd2d8;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ejs-example {
+  min-height: 240px;
+  padding: 8px 56px;
+  border: 1px solid #e1e5e9;
+  border-radius: 0 0 6px 6px;
+  font-size: 15px;
+}
