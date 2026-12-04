@@ -111,21 +111,46 @@ NODE_ENV=production node server/server.js   # or: docker build .
    `partial-json` (used by `src/tonable/`), and load `tonable.css`.
 3. **Configure the plugin** the way your editor configures plugins. The
    header comment of each plugin file has a complete setup snippet. Every
-   plugin takes the same three options:
+   plugin takes the same four options:
 
    | Option | Default | |
    |---|---|---|
    | API URL | `'/api/tonable'` | Your proxy's base URL |
    | Messages | `() => []` | The thread as `[{ from: 'customer' \| 'agent', content, sentAt? }]`, oldest first, `content` as plain text. Called on every check |
+   | Context metadata | none | Facts about the conversation for the model, such as the booking reference and the customer's and agent's names (see below). Called on every check |
    | Stream | `true` | Stream results, or wait for the complete result. Pass a function to change it at runtime |
 
-   In TinyMCE these are `tonable_api_url`, `tonable_get_messages` and
-   `tonable_stream`. In the others they're `apiUrl`, `getMessages` and
-   `stream`, under `tonable` (CKEditor 5, Jodit), `modules.tonable` (Quill),
+   In TinyMCE these are `tonable_api_url`, `tonable_get_messages`,
+   `tonable_get_context_metadata` and `tonable_stream`. In the others they're
+   `apiUrl`, `getMessages`, `getContextMetadata` and `stream`, under `tonable` (CKEditor 5, Jodit), `modules.tonable` (Quill),
    the plugin's argument (ProseMirror) or the tool's `config` (Editor.js).
 
 `mount.js` in each folder shows a complete, working editor config. You
 don't need it in your app.
+
+### Context metadata
+
+Pass facts from your system about the conversation, and the model uses them
+where relevant: for example, to get the customer's name and the booking
+reference right, or to sign off as the right agent. Each value is either a
+plain value, or an object with notes on what it is and how to use it:
+
+```js
+getContextMetadata: () => ({
+  bookingRef: ticket.bookingRef,
+  customerName: ticket.customer.name,
+  agentName: {
+    value: currentAgent.name,
+    description: 'The agent writing this reply',
+    usage: "Sign off with the agent's first name",
+  },
+}),
+```
+
+The example app passes exactly this (see `toTonableContextMetadata` in
+`src/thread.js`). Values can be text, numbers or true/false; lists and
+nested objects aren't supported. See "Context metadata" in the Tonable API
+docs for the limits and how the model treats them.
 
 ## What each plugin does
 

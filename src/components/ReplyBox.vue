@@ -12,6 +12,9 @@ const props = defineProps({
   initialDraft: { type: String, default: '' },
   // () => [{ from, content, sentAt }]: the thread, as context for the checks
   getMessages: { type: Function, required: true },
+  // () => { key: value | { value, description, usage } }: facts about the
+  // conversation for the model, e.g. names and the booking reference
+  getContextMetadata: { type: Function, default: () => undefined },
   // Stream check results, or wait for the complete result
   stream: { type: Boolean, default: true },
 });
@@ -54,6 +57,7 @@ const mount = async (id, html) => {
     const instance = await mountEditor(element, {
       html,
       getMessages: () => props.getMessages(),
+      getContextMetadata: () => props.getContextMetadata(),
       stream: props.stream,
     });
 

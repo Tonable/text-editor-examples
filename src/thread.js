@@ -1,10 +1,10 @@
-// A static example thread, in this app's own shape. toTonableMessages() maps it
-// to the API's neutral { from, content, sentAt } shape, so neither side needs
-// to know the other's data model.
+// A static example thread, in this app's own shape. toTonableMessages() and
+// toTonableContextMetadata() map it to the API's neutral shapes, so neither
+// side needs to know the other's data model.
 
 export const thread = {
   subject: 'Missed connection in Singapore',
-  reference: 'Booking TF-482193',
+  bookingRef: 'TF-482193',
   customer: { name: 'Helen Carter' },
   agent: { name: 'Sam Patel' },
   messages: [
@@ -52,6 +52,21 @@ const htmlToText = (html) => {
   doc.querySelectorAll('p, li, div, h1, h2, h3, h4, h5, h6').forEach((block) => block.append('\n\n'));
   return doc.body.textContent.replace(/\n{3,}/g, '\n\n').trim();
 };
+
+/**
+ * Facts about the thread for the model, as the API's `contextMetadata`: plain
+ * values where the key says it all, and an object with notes where the model
+ * needs to know what a value is or how to use it.
+ */
+export const toTonableContextMetadata = ({ bookingRef, customer, agent }) => ({
+  bookingRef,
+  customerName: customer.name,
+  agentName: {
+    value: agent.name,
+    description: 'The agent writing this reply',
+    usage: "Sign off with the agent's first name",
+  },
+});
 
 export const toTonableMessages = (messages) => messages.map(({ author, html, sentAt }) => ({
   from: author === 'customer' ? 'customer' : 'agent',

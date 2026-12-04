@@ -34,6 +34,7 @@
  *     contextmenu: 'tonable',           // right-click menu (optional)
  *     tonable_api_url: '/api/tonable',
  *     tonable_get_messages: () => thread.map(toTonableMessage),
+ *     tonable_get_context_metadata: () => ({ bookingRef: ticket.bookingRef }),
  *     tonable_stream: true,
  *   });
  *
@@ -45,6 +46,12 @@
  *   tonable_get_messages  () => ThreadMessage[], default () => []
  *                         The conversation so far, oldest first. Called on every
  *                         check, so it can return live data.
+ *
+ *   tonable_get_context_metadata
+ *                         () => ContextMetadata, default () => undefined
+ *                         Facts about the conversation for the model to use,
+ *                         such as the booking reference and the customer's and
+ *                         agent's names. See client.js.
  *
  *   tonable_stream        boolean, default true
  *                         Stream results into the dialog as they're written, or
@@ -88,6 +95,7 @@ export default function registerTonablePlugin(tinymce) {
   tinymce.PluginManager.add('tonable', (editor) => {
     editor.options.register('tonable_api_url', { processor: 'string', default: '/api/tonable' });
     editor.options.register('tonable_get_messages', { processor: 'function', default: () => [] });
+    editor.options.register('tonable_get_context_metadata', { processor: 'function', default: () => undefined });
     editor.options.register('tonable_stream', { processor: 'boolean', default: true });
 
     // The messages and stream options are read on every check, so they can
@@ -95,6 +103,7 @@ export default function registerTonablePlugin(tinymce) {
     const client = createTonableClient({
       apiUrl: editor.options.get('tonable_api_url'),
       getMessages: () => editor.options.get('tonable_get_messages')(),
+      getContextMetadata: () => editor.options.get('tonable_get_context_metadata')(),
       stream: () => editor.options.get('tonable_stream'),
     });
 

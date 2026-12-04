@@ -11,6 +11,7 @@
  *   const client = createTonableClient({
  *     apiUrl: '/api/tonable',
  *     getMessages: () => thread.map(toTonableMessage),
+ *     getContextMetadata: () => ({ customerName: thread.customer.name }),
  *     stream: true,
  *   });
  *
@@ -21,6 +22,8 @@
  * -------------
  *   draft                 the whole reply as plain text
  *   messages              getMessages(): the conversation, as context
+ *   contextMetadata       getContextMetadata(): facts about the conversation
+ *                         (names, references…), if any
  *   selection             (checkSelection) the highlighted passage, plain text
  *   previousSuggestions   (checkSelection) suggestions already rejected, so
  *                         the next one differs
@@ -54,6 +57,15 @@ import { Allow, parse as parsePartialJson } from 'partial-json';
  */
 
 /**
+ * Facts about the conversation for the model to use, keyed by names you
+ * choose: a plain value, or an object with notes on what it is and how to
+ * use it. See "Context metadata" in the Tonable API docs.
+ * @typedef {Record<string, string | number | boolean | {
+ *   value: string | number | boolean, description?: string, usage?: string,
+ * }>} ContextMetadata
+ */
+
+/**
  * The check result, for the fields these plugins request. While streaming,
  * any part may be missing or incomplete.
  * @typedef {object} CheckResult
@@ -69,6 +81,9 @@ import { Allow, parse as parsePartialJson } from 'partial-json';
  * @property {string} [apiUrl='/api/tonable']  Base URL of your proxy.
  * @property {() => ThreadMessage[]} [getMessages]  The conversation so far,
  *   oldest first. Called on every check, so it can return live data.
+ * @property {() => ContextMetadata | undefined} [getContextMetadata]  Facts
+ *   about the conversation, such as the booking reference and the customer's
+ *   and agent's names. Called on every check.
  * @property {boolean | (() => boolean)} [stream=true]  Stream results as
  *   they're written, or wait for the complete result. Pass a function to
  *   change it at runtime.
@@ -139,6 +154,7 @@ const readEventStream = async (response, onPartial) => {
 export const createTonableClient = ({
   apiUrl = '/api/tonable',
   getMessages = () => [],
+  getContextMetadata = () => undefined,
   stream = true,
 } = {}) => {
   /**
@@ -156,6 +172,7 @@ export const createTonableClient = ({
       body: JSON.stringify({
         ...body,
         messages: getMessages(),
+        contextMetadata: getContextMetadata() || undefined,
         stream: typeof stream === 'function' ? stream() : stream,
       }),
       signal,

@@ -6,7 +6,9 @@ import tinymce from './setup.js';
 import '../../tonable/tonable.css';
 
 /** @type {import('../index.js').MountEditor} */
-export default async function mount(element, { html, getMessages, stream }) {
+export default async function mount(element, {
+  html, getMessages, getContextMetadata, stream,
+}) {
   const textarea = document.createElement('textarea');
   textarea.value = html;
   element.append(textarea);
@@ -26,6 +28,7 @@ export default async function mount(element, { html, getMessages, stream }) {
     // Tonable plugin options
     tonable_api_url: '/api/tonable',
     tonable_get_messages: getMessages,
+    tonable_get_context_metadata: getContextMetadata,
     tonable_stream: stream,
   });
 

@@ -12,6 +12,7 @@
  *     editor,                                  // your EditorJS instance
  *     apiUrl: '/api/tonable',
  *     getMessages: () => thread.map(toTonableMessage),
+ *     getContextMetadata: () => ({ bookingRef: ticket.bookingRef }),
  *     stream: true,
  *   }));
  *
@@ -81,6 +82,7 @@ export const htmlToBlocks = (html) => {
  * @param {import('@editorjs/editorjs').default} options.editor
  * @param {string} [options.apiUrl]
  * @param {() => object[]} [options.getMessages]
+ * @param {() => object} [options.getContextMetadata]
  * @param {boolean | (() => boolean)} [options.stream]
  */
 export const checkReply = async ({ editor, ...clientOptions }) => {

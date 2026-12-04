@@ -3,12 +3,15 @@ import { reactive, ref } from 'vue';
 
 import ChatThread from '@/components/ChatThread.vue';
 import ReplyBox from '@/components/ReplyBox.vue';
-import { initialDraft, thread as exampleThread, toTonableMessages } from '@/thread.js';
+import {
+  initialDraft, thread as exampleThread, toTonableContextMetadata, toTonableMessages,
+} from '@/thread.js';
 
 const thread = reactive(structuredClone(exampleThread));
 const stream = ref(true);
 
 const getMessages = () => toTonableMessages(thread.messages);
+const getContextMetadata = () => toTonableContextMetadata(thread);
 
 const send = (html) => {
   thread.messages.push({
@@ -25,7 +28,7 @@ const send = (html) => {
     <header>
       <div>
         <h1>{{ thread.subject }}</h1>
-        <p>{{ thread.customer.name }} · {{ thread.reference }}</p>
+        <p>{{ thread.customer.name }} · Booking {{ thread.bookingRef }}</p>
       </div>
       <label
         class="toggle"
@@ -51,6 +54,7 @@ const send = (html) => {
     <ReplyBox
       :initial-draft="initialDraft"
       :get-messages="getMessages"
+      :get-context-metadata="getContextMetadata"
       :stream="stream"
       @send="send"
     />

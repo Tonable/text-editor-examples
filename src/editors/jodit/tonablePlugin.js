@@ -37,6 +37,7 @@
  *     tonable: {
  *       apiUrl: '/api/tonable',
  *       getMessages: () => thread.map(toTonableMessage),
+ *       getContextMetadata: () => ({ bookingRef: ticket.bookingRef }),
  *       stream: true,                       // or () => boolean
  *     },
  *   });
@@ -46,6 +47,10 @@
  *   apiUrl       string, default '/api/tonable': your server-side proxy
  *   getMessages  () => ThreadMessage[]: the conversation, oldest first.
  *                Called on every check.
+ *   getContextMetadata
+ *                () => ContextMetadata: facts about the conversation for the
+ *                model, e.g. booking reference, customer and agent names.
+ *                Called on every check. See client.js.
  *   stream       boolean or () => boolean, default true
  *
  * Jodit specifics

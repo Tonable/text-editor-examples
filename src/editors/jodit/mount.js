@@ -15,7 +15,9 @@ import './tonable-jodit.css';
 registerTonablePlugin(Jodit);
 
 /** @type {import('../index.js').MountEditor} */
-export default async function mount(element, { html, getMessages, stream }) {
+export default async function mount(element, {
+  html, getMessages, getContextMetadata, stream,
+}) {
   let streaming = stream;
 
   const textarea = document.createElement('textarea');
@@ -37,6 +39,7 @@ export default async function mount(element, { html, getMessages, stream }) {
     tonable: {
       apiUrl: '/api/tonable',
       getMessages,
+      getContextMetadata,
       // A function, so the switch in the header applies to the next check.
       stream: () => streaming,
     },

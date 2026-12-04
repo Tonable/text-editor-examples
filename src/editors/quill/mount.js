@@ -12,7 +12,9 @@ import './tonable-quill.css';
 Quill.register('modules/tonable', TonableModule);
 
 /** @type {import('../index.js').MountEditor} */
-export default async function mount(element, { html, getMessages, stream }) {
+export default async function mount(element, {
+  html, getMessages, getContextMetadata, stream,
+}) {
   let streaming = stream;
 
   const container = document.createElement('div');
@@ -32,6 +34,7 @@ export default async function mount(element, { html, getMessages, stream }) {
       tonable: {
         apiUrl: '/api/tonable',
         getMessages,
+        getContextMetadata,
         // A function, so the switch in the header applies to the next check.
         stream: () => streaming,
       },

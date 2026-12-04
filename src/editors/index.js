@@ -13,6 +13,7 @@
  * @param {object} options
  * @param {string} options.html  Initial content.
  * @param {() => import('../tonable/client.js').ThreadMessage[]} options.getMessages
+ * @param {() => import('../tonable/client.js').ContextMetadata} options.getContextMetadata
  * @param {boolean} options.stream  Initial "stream results" setting.
  * @returns {Promise<{
  *   getHtml: () => Promise<string>,

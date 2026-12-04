@@ -20,8 +20,8 @@
  *   POST /check/reply  →  POST {apiUrl}/v1/check/reply
  *
  *   Request body (JSON), passed through unchanged:
- *     draft, selection, previousSuggestions, messages, include, textFormat,
- *     stream
+ *     draft, selection, previousSuggestions, messages, contextMetadata,
+ *     include, textFormat, stream
  *   Any other field is dropped, and `brandId` is always set from config.
  *
  *   Response: the API's status, content type and body, passed straight back.
@@ -53,7 +53,7 @@ import express from 'express';
 const ROUTES = {
   '/check/reply': {
     upstreamPath: '/v1/check/reply',
-    fields: ['draft', 'selection', 'previousSuggestions', 'messages', 'include', 'textFormat', 'stream'],
+    fields: ['draft', 'selection', 'previousSuggestions', 'messages', 'contextMetadata', 'include', 'textFormat', 'stream'],
   },
 };
 
